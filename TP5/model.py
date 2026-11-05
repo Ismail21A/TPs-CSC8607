@@ -97,3 +97,32 @@ class LSTMWithAttention(nn.Module):
         hidden_seq = torch.cat(hidden_seq, dim=1)
         return hidden_seq, (h_t, c_t)
 
+
+
+
+class ImageCaptioningModel(nn.Module):
+    def __init__(self, cnn_model, embedding_model, lstm_hidden_dim):
+        super(ImageCaptioningModel, self).__init__()
+
+        self.cnn = nn.Sequential(*list(cnn_model.children())[:-2])
+        for param in self.cnn.parameters():
+            param.requires_grad = False
+        self.attention = AttentionModule(feature_dim=2048, hidden_dim=lstm_hidden_dim)
+        self.embeddings = embedding_model
+        vocab_size = embedding_model.weight.shape[0]
+
+        emb_dim = embedding_model.weight.shape[1]
+        self.lstm = LSTMWithAttention(
+            emb_dim, lstm_hidden_dim, self.attention, 2048
+        )
+
+        self.fc_out = nn.Linear(lstm_hidden_dim, vocab_size)
+
+    def forward(self, images, captions):
+        cnn_features = self.cnn(images)
+        emb = self.embeddings(captions)
+        lstm_outputs, (hidden_state, _) = self.lstm(emb, cnn_features)
+
+        output = self.fc_out(lstm_outputs)
+        return output
+
