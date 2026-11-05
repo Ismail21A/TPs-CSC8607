@@ -15,3 +15,7 @@ Le gel des poids réduit la consommation mémoire et le temps de calcul, car il 
 Pour une entrée de dimensions `(32, 3, 224, 224)`, ResNet50 sans ses deux dernières couches produit un tenseur de dimensions `(32, 2048, 7, 7)`.
 
 Cette forme a été vérifiée expérimentalement sur le cluster. Elle correspond à 2048 canaux de caractéristiques répartis sur une grille spatiale de 7 × 7, soit 49 régions utilisables par le module d'attention.
+
+## Exercice 3 — Module d'attention et LSTM personnalisé
+
+Le `context_vector` représente une combinaison pondérée des caractéristiques visuelles de l'image, calculée selon l'état caché du LSTM ; il permet au décodeur de se concentrer sur différentes régions de l'image à chaque pas de temps, plutôt que de dépendre d'une représentation globale fixe comme dans un Seq2Seq classique.
