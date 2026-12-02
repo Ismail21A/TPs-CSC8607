@@ -1,0 +1,49 @@
+Job 57546 sur arcadia-slurm-node-4 ; GPU : 0 ; CPU : 4
+tag=fp32-synthetic | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=synthetic | workers= | pin_memory= | batch=64 | img_s=721.2 | img_s_min=720.6 | img_s_max=722.1 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=tf32-synthetic | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=tf32 | channels_last=False | compile=False | donnees=synthetic | workers= | pin_memory= | batch=64 | img_s=1646.7 | img_s_min=1640.6 | img_s_max=1671.4 | pic_memoire_go=5.93 | compilation_s=nan | epoque_s=nan
+tag=bf16-synthetic | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=False | compile=False | donnees=synthetic | workers= | pin_memory= | batch=64 | img_s=1999.8 | img_s_min=1999.4 | img_s_max=1999.9 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+tag=bf16-cl-synthetic | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=False | donnees=synthetic | workers= | pin_memory= | batch=64 | img_s=2517.2 | img_s_min=2504.9 | img_s_max=2531.4 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+In file included from /mnt/hdd/homes/iabid/miniforge3/envs/tp6/include/python3.10/Python.h:8,
+                 from /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/triton/backends/nvidia/driver.c:9:
+/mnt/hdd/homes/iabid/miniforge3/envs/tp6/include/python3.10/pyconfig.h:1643:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1643 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+tag=bf16-cl-compile-synthetic | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=synthetic | workers= | pin_memory= | batch=64 | img_s=3770.5 | img_s_min=3546.9 | img_s_max=3803.9 | pic_memoire_go=3.07 | compilation_s=57.8 | epoque_s=nan
+tag=bf16-cl-raw-w1 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=False | donnees=raw | workers=1 | pin_memory=True | batch=64 | img_s=250.0 | img_s_min=237.9 | img_s_max=261.3 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+tag=bf16-cl-compile-raw-w1 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=raw | workers=1 | pin_memory=True | batch=64 | img_s=259.7 | img_s_min=251.9 | img_s_max=278.1 | pic_memoire_go=3.07 | compilation_s=4.4 | epoque_s=nan
+tag=bf16-cl-raw-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=False | donnees=raw | workers=3 | pin_memory=True | batch=64 | img_s=2561.0 | img_s_min=1857.1 | img_s_max=2638.2 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+tag=bf16-cl-compile-raw-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=raw | workers=3 | pin_memory=True | batch=64 | img_s=1388.0 | img_s_min=693.6 | img_s_max=2333.7 | pic_memoire_go=3.07 | compilation_s=4.9 | epoque_s=nan
+tag=bf16-cl-small-w1 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=False | donnees=small | workers=1 | pin_memory=True | batch=64 | img_s=452.1 | img_s_min=435.8 | img_s_max=480.1 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+tag=bf16-cl-compile-small-w1 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=small | workers=1 | pin_memory=True | batch=64 | img_s=509.3 | img_s_min=502.7 | img_s_max=511.4 | pic_memoire_go=3.07 | compilation_s=3.2 | epoque_s=nan
+tag=bf16-cl-small-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=False | donnees=small | workers=3 | pin_memory=True | batch=64 | img_s=1611.1 | img_s_min=1217.1 | img_s_max=2491.8 | pic_memoire_go=3.29 | compilation_s=nan | epoque_s=nan
+tag=bf16-cl-compile-small-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=small | workers=3 | pin_memory=True | batch=64 | img_s=2526.7 | img_s_min=2226.8 | img_s_max=2720.6 | pic_memoire_go=3.07 | compilation_s=3.5 | epoque_s=nan
+[W1202 08:39:33.129285501 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3288334336 bytes (free: 2296971264, total: 99951706112).
+[W1202 08:39:35.918698516 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 13153337344 bytes (free: 6373834752, total: 99951706112).
+[W1202 08:39:35.918922234 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 13153337344 bytes (free: 6373834752, total: 99951706112).
+[W1202 08:39:35.551640137 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 616562688 bytes (free: 617152512, total: 99951706112).
+[W1202 08:39:35.551786878 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 616562688 bytes (free: 617152512, total: 99951706112).
+[W1202 08:39:36.144052947 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 257949696 bytes (free: 27852800, total: 99951706112).
+[W1202 08:39:36.144175592 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 257949696 bytes (free: 27852800, total: 99951706112).
+[W1202 08:39:36.686500997 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 463470592 bytes (free: 396951552, total: 99951706112).
+[W1202 08:39:36.686643302 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 463470592 bytes (free: 396951552, total: 99951706112).
+[W1202 08:39:37.229864638 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 874512384 bytes (free: 529072128, total: 99951706112).
+[W1202 08:39:37.478800365 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3493855232 bytes (free: 1531510784, total: 99951706112).
+[W1202 08:39:37.700643021 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 874512384 bytes (free: 256442368, total: 99951706112).
+[W1202 08:39:39.356458762 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 450887680 bytes (free: 375980032, total: 99951706112).
+[W1202 08:39:39.356601207 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 450887680 bytes (free: 375980032, total: 99951706112).
+[W1202 08:39:40.108440027 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 444596224 bytes (free: 424214528, total: 99951706112).
+[W1202 08:39:40.115112298 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 444596224 bytes (free: 445186048, total: 99951706112).
+[W1202 08:39:41.846765401 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 880803840 bytes (free: 705232896, total: 99951706112).
+[W1202 08:39:41.879235109 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1761607680 bytes (free: 264830976, total: 99951706112).
+[W1202 08:39:41.052218903 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 880803840 bytes (free: 428408832, total: 99951706112).
+[W1202 08:39:43.989121011 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 884998144 bytes (free: 300482560, total: 99951706112).
+[W1202 08:39:43.035167361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1767899136 bytes (free: 281608192, total: 99951706112).
+[W1202 08:39:43.185651679 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 884998144 bytes (free: 27852800, total: 99951706112).
+[maxbatch-bf16] batch maximal (bf16) : 2200

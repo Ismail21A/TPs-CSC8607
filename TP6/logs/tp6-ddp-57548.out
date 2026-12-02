@@ -1,0 +1,85 @@
+Job 57548 sur starfighter-slurm-node-03-1 ; GPU : 0 ; CPU : 8
+Nœuds : starfighter-slurm-node-03-1 starfighter-slurm-node-04-1 ; rendez-vous sur starfighter-slurm-node-03-1
+[rang 0/2] starfighter-slurm-node-03-1 : NVIDIA L4
+[rang 1/2] starfighter-slurm-node-04-1 : NVIDIA L4
+all-reduce de 102 Mo sur 2 processus : 876.8 ms ; débit algorithmique 0.12 Go/s ; débit par lien 0.12 Go/s
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [send] via NET/Socket/0
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [receive] via NET/Socket/0
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [send] via NET/Socket/0
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [receive] via NET/Socket/0
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO NET/IB : No device found.
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO NET/IB : Using [RO]; OOB ens18:10.91.152.163<0>
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO NET/Socket : Using [0]ens18:10.91.152.163<0>
+starfighter-slurm-node-03-1:58:58 [0] NCCL INFO Using network Socket
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [receive] via NET/Socket/0
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [send] via NET/Socket/0
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [receive] via NET/Socket/0
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [send] via NET/Socket/0
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO NET/IB : No device found.
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO NET/IB : Using [RO]; OOB ens18:10.91.152.164<0>
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+starfighter-slurm-node-04-1:27:27 [0] NCCL INFO NET/Socket : Using [0]ens18:10.91.152.164<0>
+NCCL version 2.30.7+cuda13.3
+tag=l4-x1 | materiel=NVIDIA L4 | processus=1 | noeuds=1 | backend=nccl | precision=bf16 | bf16_hook=False | donnees=synthetic | accumulation=1 | batch_par_processus=64 | batch_effectif=64 | pas_ms=137.6 | img_s=465.3
+NCCL version 2.30.7+cuda13.3
+tag=l4-x2 | materiel=NVIDIA L4 | processus=2 | noeuds=2 | backend=nccl | precision=bf16 | bf16_hook=False | donnees=synthetic | accumulation=1 | batch_par_processus=64 | batch_effectif=128 | pas_ms=865.4 | img_s=147.9
+NCCL version 2.30.7+cuda13.3
+tag=l4-x2-bf16hook | materiel=NVIDIA L4 | processus=2 | noeuds=2 | backend=nccl | precision=bf16 | bf16_hook=True | donnees=synthetic | accumulation=1 | batch_par_processus=64 | batch_effectif=128 | pas_ms=462.6 | img_s=276.7
+NCCL version 2.30.7+cuda13.3
+tag=l4-x1-accum8 | materiel=NVIDIA L4 | processus=1 | noeuds=1 | backend=nccl | precision=bf16 | bf16_hook=False | donnees=synthetic | accumulation=8 | batch_par_processus=64 | batch_effectif=512 | pas_ms=1042.6 | img_s=491.1
+NCCL version 2.30.7+cuda13.3
+tag=l4-x2-accum8-bf16hook | materiel=NVIDIA L4 | processus=2 | noeuds=2 | backend=nccl | precision=bf16 | bf16_hook=True | donnees=synthetic | accumulation=8 | batch_par_processus=64 | batch_effectif=1024 | pas_ms=1365.6 | img_s=749.8
+[W1202 08:41:43.042636389 TCPStore.cpp:115] [c10d] recvVector failed on SocketImpl(fd=25, addr=[starfighter-slurm-node-04-1]:37454, remote=[starfighter-slurm-node-03-1]:27551): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /__w/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:790 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7d16c38b460d in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x72 (0x7d16c38b55e2 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x72 (0x7d16c38b5aa2 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0x693fbcd (0x7d162b694bcd in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0x6941ea6 (0x7d162b696ea6 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::TCPStore::compareSet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x15f (0x7d162b6928df in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0xf5502d (0x7d163b0c302d in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+frame #7: <unknown function> + 0xf5abc1 (0x7d163b0c8bc1 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+frame #8: <unknown function> + 0x409bf5 (0x7d163a577bf5 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+frame #9: <unknown function> + 0x1343b3 (0x5ca123bb33b3 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #10: <unknown function> + 0x149ef9 (0x5ca123bc8ef9 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #11: _PyEval_EvalFrameDefault + 0x2c0f (0x5ca123bae17f in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #12: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #13: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #14: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #15: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #16: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #17: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #18: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #19: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #20: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #21: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #22: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #23: _PyEval_EvalFrameDefault + 0x6fc (0x5ca123babc6c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #24: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #25: _PyEval_EvalFrameDefault + 0x133f (0x5ca123bac8af in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #26: _PyObject_FastCallDictTstate + 0xce (0x5ca123bb404e in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #27: _PyObject_Call_Prepend + 0xe7 (0x5ca123bc7217 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #28: <unknown function> + 0x20ddc7 (0x5ca123c8cdc7 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #29: PyObject_Call + 0x1ff (0x5ca123bc962f in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #30: _PyEval_EvalFrameDefault + 0x2c0f (0x5ca123bae17f in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #31: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #32: _PyEval_EvalFrameDefault + 0x30e (0x5ca123bab87e in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #33: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #34: _PyEval_EvalFrameDefault + 0x2c0f (0x5ca123bae17f in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #35: _PyFunction_Vectorcall + 0x6c (0x5ca123bbbe8c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #36: _PyEval_EvalFrameDefault + 0x30e (0x5ca123bab87e in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #37: <unknown function> + 0x1d371c (0x5ca123c5271c in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #38: PyEval_EvalCode + 0x85 (0x5ca123c52665 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #39: <unknown function> + 0x204c9a (0x5ca123c83c9a in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #40: <unknown function> + 0x1ff735 (0x5ca123c7e735 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #41: <unknown function> + 0x97a3b (0x5ca123b16a3b in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #42: _PyRun_SimpleFileObject + 0x1bb (0x5ca123c78eeb in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #43: _PyRun_AnyFileObject + 0x44 (0x5ca123c78874 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #44: Py_RunMain + 0x37a (0x5ca123c75c8a in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #45: Py_BytesMain + 0x37 (0x5ca123c45a07 in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+frame #46: <unknown function> + 0x2a601 (0x7d16c482a601 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #47: __libc_start_main + 0x88 (0x7d16c482a718 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #48: <unknown function> + 0x1c68ce (0x5ca123c458ce in /mnt/hdd/homes/iabid/miniforge3/envs/tp6/bin/python3.10)
+
+W1202 08:41:43.871000 149 site-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node 'starfighter-slurm-node-04-1_149_0' has failed to shutdown the rendezvous '57548-27551' due to an error of type RendezvousConnectionError.

@@ -1,0 +1,6 @@
+Job 57550 sur arcadia-slurm-node-4 ; GPU : 0 ; CPU : 4
+tag=bf16-cl-compile-raw-w3-epoch | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=raw | workers=3 | pin_memory=True | batch=64 | img_s=3121.1 | img_s_min=3121.1 | img_s_max=3121.1 | pic_memoire_go=3.07 | compilation_s=35.9 | epoque_s=19.8
+tag=bf16-cl-compile-small-w3-epoch | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=bf16 | channels_last=True | compile=True | donnees=small | workers=3 | pin_memory=True | batch=64 | img_s=1352.7 | img_s_min=1352.7 | img_s_max=1352.7 | pic_memoire_go=3.07 | compilation_s=9.8 | epoque_s=12.2
+époque 0: 41.9 s (307 img/s), top-1 val = 0.982
+époque 1: 11.2 s (1147 img/s), top-1 val = 0.996
+Meilleur top-1 de validation : 0.996 -> best.pth

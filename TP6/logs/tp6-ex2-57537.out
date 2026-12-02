@@ -1,0 +1,50 @@
+Job 57537 sur arcadia-slurm-node-2 ; GPU : 0 ; CPU : 4
+tag=raw-w0 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=raw | workers=0 | pin_memory=True | batch=64 | img_s=159.9 | img_s_min=159.5 | img_s_max=160.2 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=raw-w1 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=raw | workers=1 | pin_memory=True | batch=64 | img_s=307.9 | img_s_min=306.4 | img_s_max=309.5 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=raw-w2 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=raw | workers=2 | pin_memory=True | batch=64 | img_s=678.7 | img_s_min=632.4 | img_s_max=725.0 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=raw-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=raw | workers=3 | pin_memory=True | batch=64 | img_s=720.7 | img_s_min=719.8 | img_s_max=721.7 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=raw-w3-nopin | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=raw | workers=3 | pin_memory=False | batch=64 | img_s=647.7 | img_s_min=646.3 | img_s_max=649.0 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=small-w0 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=small | workers=0 | pin_memory=True | batch=64 | img_s=325.2 | img_s_min=323.4 | img_s_max=327.0 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+tag=small-w3 | materiel=NVIDIA H100 NVL | arch=resnet50 | precision=fp32 | channels_last=False | compile=False | donnees=small | workers=3 | pin_memory=True | batch=64 | img_s=721.2 | img_s_min=719.5 | img_s_max=722.9 | pic_memoire_go=5.95 | compilation_s=nan | epoque_s=nan
+USDT:2026-12-02 08:09:01 149:149 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 08:09:02 149:149 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+autograd::engine::evaluate_function: ConvolutionBack...         0.89%       7.091ms        19.81%     158.571ms     598.379us       0.000us         0.00%     252.888ms     954.294us           265  
+                                   ConvolutionBackward0         0.14%       1.157ms        18.15%     145.298ms     548.293us       0.000us         0.00%     247.227ms     932.932us           265  
+                             aten::convolution_backward         1.72%      13.731ms        18.00%     144.140ms     543.925us     247.227ms        43.81%     247.227ms     932.932us           265  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     136.900ms        24.26%     136.900ms      13.690ms            10  
+                                          ProfilerStep*        15.46%     123.733ms        54.18%     433.723ms      86.745ms       0.000us         0.00%     126.361ms      25.272ms             5  
+void wgrad_alg0_engine<float, 128, 5, 5, 3, 3, 3, fa...         0.00%       0.000us         0.00%       0.000us       0.000us     110.806ms        19.64%     110.806ms     701.303us           158  
+void cudnn::detail::dgrad_engine<float, 512, 6, 5, 3...         0.00%       0.000us         0.00%       0.000us       0.000us      97.113ms        17.21%      97.113ms     383.844us           253  
+sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchw...         0.00%       0.000us         0.00%       0.000us       0.000us      93.124ms        16.50%      93.124ms     316.747us           294  
+                                           aten::conv2d         0.08%     605.697us         2.57%      20.561ms      77.588us       0.000us         0.00%      85.104ms     321.147us           265  
+                                      aten::convolution         0.19%       1.519ms         2.49%      19.955ms      75.302us       0.000us         0.00%      85.104ms     321.147us           265  
+                                     aten::_convolution         0.18%       1.454ms         2.30%      18.436ms      69.570us       0.000us         0.00%      85.104ms     321.147us           265  
+                                aten::cudnn_convolution         0.86%       6.884ms         2.12%      16.982ms      64.085us      85.104ms        15.08%      85.104ms     321.147us           265  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 800.570ms
+Self CUDA time total: 564.300ms
+
+USDT:2026-12-02 08:09:10 175:175 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 08:09:11 175:175 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+autograd::engine::evaluate_function: ConvolutionBack...         1.98%      17.037ms        23.17%     199.661ms     753.439us       0.000us         0.00%     252.533ms     952.957us           265  
+                                   ConvolutionBackward0         0.13%       1.129ms        20.54%     177.019ms     667.997us       0.000us         0.00%     246.864ms     931.563us           265  
+                             aten::convolution_backward         1.64%      14.175ms        20.41%     175.890ms     663.737us     246.864ms        43.04%     246.864ms     931.563us           265  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     136.175ms        23.74%     136.175ms      13.617ms            10  
+                                          ProfilerStep*        12.43%     107.108ms        50.13%     431.945ms      86.389ms       0.000us         0.00%     125.808ms      25.162ms             5  
+void wgrad_alg0_engine<float, 128, 5, 5, 3, 3, 3, fa...         0.00%       0.000us         0.00%       0.000us       0.000us     112.333ms        19.58%     112.333ms     697.722us           161  
+void cudnn::detail::dgrad_engine<float, 512, 6, 5, 3...         0.00%       0.000us         0.00%       0.000us       0.000us     101.168ms        17.64%     101.168ms     383.214us           264  
+sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchw...         0.00%       0.000us         0.00%       0.000us       0.000us      93.140ms        16.24%      93.140ms     316.804us           294  
+                                           aten::conv2d         0.07%     562.586us         3.73%      32.166ms     121.379us       0.000us         0.00%      85.139ms     321.280us           265  
+                                      aten::convolution         0.17%       1.453ms         3.67%      31.603ms     119.256us       0.000us         0.00%      85.139ms     321.280us           265  
+                                     aten::_convolution         0.12%       1.031ms         3.50%      30.149ms     113.772us       0.000us         0.00%      85.139ms     321.280us           265  
+                                aten::cudnn_convolution         0.78%       6.699ms         3.38%      29.119ms     109.882us      85.139ms        14.84%      85.139ms     321.280us           265  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 861.715ms
+Self CUDA time total: 573.607ms
+

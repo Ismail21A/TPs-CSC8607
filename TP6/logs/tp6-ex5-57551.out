@@ -1,0 +1,17 @@
+Job 57551 sur arcadia-slurm-node-4 ; GPU : 0 ; CPU : 4
+W1202 08:49:49.766000 24 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+tag=calib200 | variante=fp32-eager | threads=4 | calibration= | taille_mo=94.3 | latence_ms=37.69 | premier_appel_s=0.0 | top1_val=0.996 | accord_fp32=1.0 | ecart_logits=0.0 | n_val=500
+tag=calib200 | variante=fp32 | threads=4 | calibration= | taille_mo=94.3 | latence_ms=24.39 | premier_appel_s=22.4 | top1_val=0.996 | accord_fp32=1.0 | ecart_logits=0.0 | n_val=500
+tag=calib200 | variante=bf16 | threads=4 | calibration= | taille_mo=47.2 | latence_ms=16.71 | premier_appel_s=7.2 | top1_val=0.996 | accord_fp32=1.0 | ecart_logits=0.0245 | n_val=500
+/mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/_inductor/mkldnn_lowerings.py:827: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  torch.tensor(w_zp_tensor, dtype=torch.int32), name=w_zp.get_name()
+tag=calib200 | variante=int8 | threads=4 | calibration=200 | taille_mo=23.9 | latence_ms=11.28 | premier_appel_s=4.7 | top1_val=0.996 | accord_fp32=1.0 | ecart_logits=0.1061 | n_val=500
+W1202 08:52:05.819000 135 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+/mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/_inductor/mkldnn_lowerings.py:827: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  torch.tensor(w_zp_tensor, dtype=torch.int32), name=w_zp.get_name()
+tag=calib10 | variante=int8 | threads=4 | calibration=10 | taille_mo=23.9 | latence_ms=11.31 | premier_appel_s=6.4 | top1_val=0.994 | accord_fp32=0.998 | ecart_logits=0.1028 | n_val=500
+W1202 08:53:02.954000 165 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+tag=threads1 | variante=fp32 | threads=1 | calibration= | taille_mo=94.3 | latence_ms=76.41 | premier_appel_s=8.6 | top1_val=0.99 | accord_fp32=1.0 | ecart_logits=0.0 | n_val=100
+/mnt/hdd/homes/iabid/miniforge3/envs/tp6/lib/python3.10/site-packages/torch/_inductor/mkldnn_lowerings.py:827: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  torch.tensor(w_zp_tensor, dtype=torch.int32), name=w_zp.get_name()
+tag=threads1 | variante=int8 | threads=1 | calibration=200 | taille_mo=23.9 | latence_ms=29.7 | premier_appel_s=3.2 | top1_val=0.99 | accord_fp32=1.0 | ecart_logits=0.1121 | n_val=100
